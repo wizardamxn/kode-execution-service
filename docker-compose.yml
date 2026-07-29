@@ -1,0 +1,6 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    # Job payloads are ephemeral; nothing here is worth persisting to disk.
+    command: redis-server --save "" --appendonly no
